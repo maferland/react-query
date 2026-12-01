@@ -10,6 +10,9 @@ on:
 
 jobs:
   test:
+    concurrency:
+      group: ${{ github.workflow }}-test-${{ github.ref }}-${{ matrix.node }}
+      cancel-in-progress: true
     name: 'Node ${{ matrix.node }}'
     runs-on: ubuntu-latest
     strategy:
